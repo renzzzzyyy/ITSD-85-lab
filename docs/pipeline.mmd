@@ -1,0 +1,10 @@
+flowchart LR
+    A[Local development] --> B[npm run lint + npm test]
+    B --> C[Push branch / pull request]
+    C --> D[GitHub Actions test job\nUbuntu hosted runner]
+    D -->|PR: quality gate only| E[Review and merge]
+    E --> F[Push to main]
+    F --> D
+    D -->|needs: test| G[Self-hosted Linux runner\ndeploy label]
+    G --> H[Docker Compose build\nitsd85-app:commit-sha]
+    H --> I[localhost:8080/health\nversion matches SHA]
